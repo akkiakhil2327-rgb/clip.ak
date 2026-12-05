@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,8 +25,8 @@ h2{font-size:19px;margin:24px 0 15px}
 input,textarea,select{width:100%;padding:14px;margin-top:12px;background:#080b18;border:1px solid #393b56;border-radius:9px;color:white}
 textarea{min-height:100px;resize:vertical}
 button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:13px}
-button:active{background:#7043d0}
-.result{color:#c4b5fd;margin-top:15px;font-size:13px;line-height:1.6}
+button:disabled{opacity:.5}
+.result{color:#c4b5fd;margin-top:15px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .small{color:#888;font-size:12px;margin-top:10px;line-height:1.5}
 footer{text-align:center;color:#777;padding:30px 0}
 </style>
@@ -47,138 +46,116 @@ footer{text-align:center;color:#777;padding:30px 0}
 <h2>🚀 AI TOOLS</h2>
 
 <div class="grid">
-<div class="card" onclick="showTool('clips')">
-<div class="icon">✂️</div>
-<h3>AI Clip Maker</h3>
-<p>YouTube to Shorts</p>
-</div>
-
-<div class="card" onclick="showTool('cartoon')">
-<div class="icon">🎨</div>
-<h3>Cartoon Creator</h3>
-<p>Create Cartoon Stories</p>
-</div>
-
-<div class="card" onclick="showTool('video')">
-<div class="icon">🎬</div>
-<h3>AI Video Maker</h3>
-<p>Text to Video</p>
-</div>
-
-<div class="card" onclick="showTool('image')">
-<div class="icon">🖼️</div>
-<h3>AI Image Maker</h3>
-<p>Text to Image</p>
-</div>
-
-<div class="card" onclick="showTool('voice')">
-<div class="icon">🎙️</div>
-<h3>AI Voice Studio</h3>
-<p>Text to Speech</p>
-</div>
-
-<div class="card" onclick="showTool('editor')">
-<div class="icon">✨</div>
-<h3>AI Video Editor</h3>
-<p>Edit Your Videos</p>
-</div>
+<div class="card" onclick="showTool('clips')"><div class="icon">✂️</div><h3>AI Clip Maker</h3><p>Video to Shorts</p></div>
+<div class="card" onclick="showTool('cartoon')"><div class="icon">🎨</div><h3>Cartoon Creator</h3><p>Create Cartoon Stories</p></div>
+<div class="card" onclick="showTool('video')"><div class="icon">🎬</div><h3>AI Video Maker</h3><p>Text to Video</p></div>
+<div class="card" onclick="showTool('image')"><div class="icon">🖼️</div><h3>AI Image Maker</h3><p>Text to Image</p></div>
+<div class="card" onclick="showTool('voice')"><div class="icon">🎙️</div><h3>AI Voice Studio</h3><p>Text to Speech</p></div>
+<div class="card" onclick="showTool('editor')"><div class="icon">✨</div><h3>AI Video Editor</h3><p>Edit Your Videos</p></div>
 </div>
 
 <div class="panel" id="workspace">
-<h2 id="toolTitle">✂️ YouTube Clip Maker</h2>
+<h2 id="toolTitle">✂️ AI Clip Maker</h2>
 <div id="toolContent">
-<input id="url" placeholder="Paste YouTube video link">
+<input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/x-matroska,video/webm">
 <select id="count">
 <option value="5">5 Clips</option>
 <option value="10" selected>10 Clips</option>
 <option value="20">20 Clips</option>
 <option value="50">50 Clips</option>
 </select>
-<button onclick="generate()">Generate Clips</button>
+<button id="generateBtn" onclick="generate()">Generate Clips</button>
 </div>
 <div class="result" id="result"></div>
-<p class="small">AI processing will be connected through our backend in upcoming steps.</p>
+<p class="small">Upload a video that you own or have permission to edit. Maximum upload size: 200 MB.</p>
 </div>
 
 <footer>⚡ CLIP AK AI STUDIO<br>© 2026 All Rights Reserved</footer>
 
 <script>
+const API="https://clipmaster-ai-3-pv92.onrender.com";
+
 const tools={
 clips:{
 title:"✂️ AI Clip Maker",
-html:`<input id="url" placeholder="Paste YouTube video link">
+html:`<input type="file" id="videoFile" accept="video/*">
 <select id="count">
 <option value="5">5 Clips</option>
 <option value="10" selected>10 Clips</option>
 <option value="20">20 Clips</option>
 <option value="50">50 Clips</option>
 </select>
-<button onclick="generate()">Generate Clips</button>`
+<button id="generateBtn" onclick="generate()">Generate Clips</button>`
 },
-cartoon:{
-title:"🎨 AI Cartoon Creator",
-html:`<textarea id="prompt" placeholder="Describe your cartoon story..."></textarea>
-<button onclick="generateTool('Cartoon Creator')">Create Cartoon</button>`
-},
-video:{
-title:"🎬 AI Video Generator",
-html:`<textarea id="prompt" placeholder="Describe the video you want..."></textarea>
-<button onclick="generateTool('Video Generator')">Generate Video</button>`
-},
-image:{
-title:"🖼️ AI Image Generator",
-html:`<textarea id="prompt" placeholder="Describe your image..."></textarea>
-<button onclick="generateTool('Image Generator')">Generate Image</button>`
-},
-voice:{
-title:"🎙️ AI Voice Studio",
-html:`<textarea id="prompt" placeholder="Enter text for AI voice..."></textarea>
-<select id="language">
-<option>Telugu</option>
-<option>English</option>
-<option>Hindi</option>
-</select>
-<button onclick="generateTool('Voice Studio')">Generate Voice</button>`
-},
-editor:{
-title:"✨ AI Video Editor",
-html:`<input type="file" id="videoFile" accept="video/*">
-<button onclick="generateTool('Video Editor')">Open Video Editor</button>`
-}
+cartoon:{title:"🎨 AI Cartoon Creator",html:`<textarea id="prompt" placeholder="Describe your cartoon story..."></textarea><button onclick="generateTool('Cartoon Creator')">Create Cartoon</button>`},
+video:{title:"🎬 AI Video Generator",html:`<textarea id="prompt" placeholder="Describe your video..."></textarea><button onclick="generateTool('Video Generator')">Generate Video</button>`},
+image:{title:"🖼️ AI Image Generator",html:`<textarea id="prompt" placeholder="Describe your image..."></textarea><button onclick="generateTool('Image Generator')">Generate Image</button>`},
+voice:{title:"🎙️ AI Voice Studio",html:`<textarea id="prompt" placeholder="Enter text for voice..."></textarea><select id="language"><option>Telugu</option><option>English</option><option>Hindi</option></select><button onclick="generateTool('Voice Studio')">Generate Voice</button>`},
+editor:{title:"✨ AI Video Editor",html:`<input type="file" id="videoFile" accept="video/*"><button onclick="generateTool('Video Editor')">Open Video Editor</button>`}
 };
 
 function showTool(name){
-let tool=tools[name];
+const tool=tools[name];
 document.getElementById("toolTitle").innerText=tool.title;
 document.getElementById("toolContent").innerHTML=tool.html;
 document.getElementById("result").innerText="";
 document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
 }
 
-function generate(){
-let url=document.getElementById("url").value.trim();
-let result=document.getElementById("result");
-if(!url){
-result.innerText="Please paste a YouTube link!";
-return;
+async function generate(){
+const file=document.getElementById("videoFile").files[0];
+const count=document.getElementById("count").value;
+const result=document.getElementById("result");
+const btn=document.getElementById("generateBtn");
+
+if(!file){result.innerText="Please select a video first!";return;}
+if(file.size>200*1024*1024){result.innerText="Video must be 200 MB or smaller.";return;}
+
+const data=new FormData();
+data.append("video",file);
+
+btn.disabled=true;
+result.innerText="Uploading video... Please wait.";
+
+try{
+const response=await fetch(API+"/clips?count="+count,{
+method:"POST",
+body:data
+});
+
+if(!response.ok){
+const error=await response.text();
+throw new Error(error||"Server error "+response.status);
 }
-if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){
-result.innerText="Please enter a valid YouTube URL!";
-return;
+
+result.innerText="Processing complete! Preparing your ZIP...";
+const blob=await response.blob();
+const downloadUrl=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=downloadUrl;
+a.download="CLIP-AK-"+count+"-clips.zip";
+document.body.appendChild(a);
+a.click();
+a.remove();
+URL.revokeObjectURL(downloadUrl);
+result.innerText="Success! Your clips ZIP download has started.";
+
+}catch(error){
+result.innerText="Error: "+error.message+". Please try again.";
+}finally{
+btn.disabled=false;
 }
-result.innerText="Link received! Backend connection is required to generate clips.";
 }
 
 function generateTool(name){
-let prompt=document.getElementById("prompt");
-if(prompt && !prompt.value.trim()){
-document.getElementById("result").innerText="Please enter your description first!";
+const prompt=document.getElementById("prompt");
+const result=document.getElementById("result");
+if(prompt&&!prompt.value.trim()){
+result.innerText="Please enter your description first!";
 return;
 }
-document.getElementById("result").innerText=name+" interface ready. AI generation API will be connected in the next step.";
+result.innerText=name+" is not connected to an AI generation service yet.";
 }
 </script>
-
 </body>
 </html>
-
