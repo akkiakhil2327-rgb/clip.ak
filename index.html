@@ -1,1 +1,184 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLIP AK - AI Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080b18;color:white;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+.badge{background:#292044;padding:9px 12px;border-radius:20px;font-size:12px}
+.hero{text-align:center;padding:40px 0 25px}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero span{color:#a78bfa}
+.hero p{color:#aaa;font-size:14px;line-height:1.6}
+h2{font-size:19px;margin:24px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#171b30;padding:18px 12px;border:1px solid #30334c;border-radius:15px;cursor:pointer}
+.card:active{background:#30245b}
+.icon{font-size:30px}
+.card h3{font-size:15px;margin:12px 0 7px}
+.card p{font-size:12px;color:#aaa}
+.panel{background:#171b30;padding:18px;border-radius:15px;margin-top:22px}
+input,textarea,select{width:100%;padding:14px;margin-top:12px;background:#080b18;border:1px solid #393b56;border-radius:9px;color:white}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:13px}
+button:active{background:#7043d0}
+.result{color:#c4b5fd;margin-top:15px;font-size:13px;line-height:1.6}
+.small{color:#888;font-size:12px;margin-top:10px;line-height:1.5}
+footer{text-align:center;color:#777;padding:30px 0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚡ CLIP AK</div>
+<div class="badge">AI STUDIO</div>
+</header>
+
+<section class="hero">
+<h1>CREATE WITH <span>AI</span></h1>
+<p>Your All In One AI Creative Studio</p>
+</section>
+
+<h2>🚀 AI TOOLS</h2>
+
+<div class="grid">
+<div class="card" onclick="showTool('clips')">
+<div class="icon">✂️</div>
+<h3>AI Clip Maker</h3>
+<p>YouTube to Shorts</p>
+</div>
+
+<div class="card" onclick="showTool('cartoon')">
+<div class="icon">🎨</div>
+<h3>Cartoon Creator</h3>
+<p>Create Cartoon Stories</p>
+</div>
+
+<div class="card" onclick="showTool('video')">
+<div class="icon">🎬</div>
+<h3>AI Video Maker</h3>
+<p>Text to Video</p>
+</div>
+
+<div class="card" onclick="showTool('image')">
+<div class="icon">🖼️</div>
+<h3>AI Image Maker</h3>
+<p>Text to Image</p>
+</div>
+
+<div class="card" onclick="showTool('voice')">
+<div class="icon">🎙️</div>
+<h3>AI Voice Studio</h3>
+<p>Text to Speech</p>
+</div>
+
+<div class="card" onclick="showTool('editor')">
+<div class="icon">✨</div>
+<h3>AI Video Editor</h3>
+<p>Edit Your Videos</p>
+</div>
+</div>
+
+<div class="panel" id="workspace">
+<h2 id="toolTitle">✂️ YouTube Clip Maker</h2>
+<div id="toolContent">
+<input id="url" placeholder="Paste YouTube video link">
+<select id="count">
+<option value="5">5 Clips</option>
+<option value="10" selected>10 Clips</option>
+<option value="20">20 Clips</option>
+<option value="50">50 Clips</option>
+</select>
+<button onclick="generate()">Generate Clips</button>
+</div>
+<div class="result" id="result"></div>
+<p class="small">AI processing will be connected through our backend in upcoming steps.</p>
+</div>
+
+<footer>⚡ CLIP AK AI STUDIO<br>© 2026 All Rights Reserved</footer>
+
+<script>
+const tools={
+clips:{
+title:"✂️ AI Clip Maker",
+html:`<input id="url" placeholder="Paste YouTube video link">
+<select id="count">
+<option value="5">5 Clips</option>
+<option value="10" selected>10 Clips</option>
+<option value="20">20 Clips</option>
+<option value="50">50 Clips</option>
+</select>
+<button onclick="generate()">Generate Clips</button>`
+},
+cartoon:{
+title:"🎨 AI Cartoon Creator",
+html:`<textarea id="prompt" placeholder="Describe your cartoon story..."></textarea>
+<button onclick="generateTool('Cartoon Creator')">Create Cartoon</button>`
+},
+video:{
+title:"🎬 AI Video Generator",
+html:`<textarea id="prompt" placeholder="Describe the video you want..."></textarea>
+<button onclick="generateTool('Video Generator')">Generate Video</button>`
+},
+image:{
+title:"🖼️ AI Image Generator",
+html:`<textarea id="prompt" placeholder="Describe your image..."></textarea>
+<button onclick="generateTool('Image Generator')">Generate Image</button>`
+},
+voice:{
+title:"🎙️ AI Voice Studio",
+html:`<textarea id="prompt" placeholder="Enter text for AI voice..."></textarea>
+<select id="language">
+<option>Telugu</option>
+<option>English</option>
+<option>Hindi</option>
+</select>
+<button onclick="generateTool('Voice Studio')">Generate Voice</button>`
+},
+editor:{
+title:"✨ AI Video Editor",
+html:`<input type="file" id="videoFile" accept="video/*">
+<button onclick="generateTool('Video Editor')">Open Video Editor</button>`
+}
+};
+
+function showTool(name){
+let tool=tools[name];
+document.getElementById("toolTitle").innerText=tool.title;
+document.getElementById("toolContent").innerHTML=tool.html;
+document.getElementById("result").innerText="";
+document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+}
+
+function generate(){
+let url=document.getElementById("url").value.trim();
+let result=document.getElementById("result");
+if(!url){
+result.innerText="Please paste a YouTube link!";
+return;
+}
+if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){
+result.innerText="Please enter a valid YouTube URL!";
+return;
+}
+result.innerText="Link received! Backend connection is required to generate clips.";
+}
+
+function generateTool(name){
+let prompt=document.getElementById("prompt");
+if(prompt && !prompt.value.trim()){
+document.getElementById("result").innerText="Please enter your description first!";
+return;
+}
+document.getElementById("result").innerText=name+" interface ready. AI generation API will be connected in the next step.";
+}
+</script>
+
+</body>
+</html>
+
