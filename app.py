@@ -25,6 +25,62 @@ app.add_middleware(
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 
+@app.post("/clips/url")
+async def create_clips_from_url(
+    url: str = Form(...),
+    count: int = Form(10)
+):
+    if not 1 <= count <= 10:
+        raise HTTPException(400, "Choose between 1 and 10 clips")
+
+    if not url.startswith(("https://", "http://")):
+        raise HTTPException(400, "Invalid video URL")
+
+    temp_dir = tempfile.mkdtemp()
+
+    try:
+        video_path = Path(temp_dir) / "video.mp4"
+
+        options = {
+            "format": "best[ext=mp4]/best",
+            "outtmpl": str(video_path),
+            "noplaylist": True,
+            "max_filesize": 500 * 1024 * 1024,
+        }
+
+        with yt_dlp.YoutubeDL(options) as ydl:
+            ydl.download([url])
+
+        if not video_path.exists():
+            raise HTTPException(400, "Video download failed")
+
+        clips_dir = Path(temp_dir) / "clips"
+        clips_dir.mkdir()
+
+        clips = make_clips(video_path, clips_dir, count)
+
+        if not clips:
+            raise HTTPException(500, "Could not create clips")
+
+        zip_path = Path(temp_dir) / "clips.zip"
+
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            for clip in clips:
+                archive.write(clip, clip.name)
+
+        return FileResponse(
+            zip_path,
+            filename="ClipMasterAI_Clips.zip",
+            media_type="application/zip"
+        )
+
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(500, f"Processing failed: {error}")
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
 @app.get("/")
 def home():
     return FileResponse("index.html")
