@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+import yt_dlp
 
 from pathlib import Path
 from fastapi import FastAPI, UploadFile, HTTPException, File, Form
