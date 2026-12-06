@@ -1,161 +1,180 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CLIP AK - AI Studio</title>
+<title>ClipMaster AI</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#080b18;color:white;font-family:Arial,sans-serif;padding:18px}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#a78bfa}
-.badge{background:#292044;padding:9px 12px;border-radius:20px;font-size:12px}
-.hero{text-align:center;padding:40px 0 25px}
-.hero h1{font-size:34px;margin-bottom:12px}
-.hero span{color:#a78bfa}
-.hero p{color:#aaa;font-size:14px;line-height:1.6}
-h2{font-size:19px;margin:24px 0 15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#171b30;padding:18px 12px;border:1px solid #30334c;border-radius:15px;cursor:pointer}
-.card:active{background:#30245b}
-.icon{font-size:30px}
-.card h3{font-size:15px;margin:12px 0 7px}
-.card p{font-size:12px;color:#aaa}
-.panel{background:#171b30;padding:18px;border-radius:15px;margin-top:22px}
-input,textarea,select{width:100%;padding:14px;margin-top:12px;background:#080b18;border:1px solid #393b56;border-radius:9px;color:white}
-textarea{min-height:100px;resize:vertical}
-button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:13px}
-button:disabled{opacity:.5}
-.result{color:#c4b5fd;margin-top:15px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.small{color:#888;font-size:12px;margin-top:10px;line-height:1.5}
-footer{text-align:center;color:#777;padding:30px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090b12;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;
+  border-bottom:1px solid #242735;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;color:#9d83ff}
+.container{max-width:1000px;margin:auto;padding:25px}
+h1{font-size:30px;margin:20px 0 10px}
+p{color:#9da3b5;line-height:1.6}
+.card{
+  background:#141722;
+  border:1px solid #292d3c;
+  padding:22px;
+  border-radius:15px;
+  margin-top:22px;
+}
+input,select{
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  border-radius:9px;
+  border:1px solid #383d50;
+  background:#0b0e17;
+  color:white;
+  font-size:15px;
+}
+button{
+  background:linear-gradient(90deg,#7655ff,#a44dff);
+  border:0;
+  color:white;
+  padding:15px;
+  width:100%;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.6}
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.feature{
+  background:#191d2a;
+  border-radius:12px;
+  padding:18px;
+  color:#d9d6ff;
+}
+#status{margin-top:15px;color:#b6a5ff}
+#results{margin-top:20px}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">⚡ CLIP AK</div>
-<div class="badge">AI STUDIO</div>
+  <div class="logo">✦ ClipMaster AI</div>
+  <div>AI VIDEO STUDIO</div>
 </header>
 
-<section class="hero">
-<h1>CREATE WITH <span>AI</span></h1>
-<p>Your All In One AI Creative Studio</p>
-</section>
+<div class="container">
 
-<h2>🚀 AI TOOLS</h2>
+<h1>Turn Long Videos Into Viral Shorts 🚀</h1>
+<p>Upload your video or paste a video URL. Create AI-powered short clips.</p>
 
-<div class="grid">
-<div class="card" onclick="showTool('clips')"><div class="icon">✂️</div><h3>AI Clip Maker</h3><p>Video to Shorts</p></div>
-<div class="card" onclick="showTool('cartoon')"><div class="icon">🎨</div><h3>Cartoon Creator</h3><p>Create Cartoon Stories</p></div>
-<div class="card" onclick="showTool('video')"><div class="icon">🎬</div><h3>AI Video Maker</h3><p>Text to Video</p></div>
-<div class="card" onclick="showTool('image')"><div class="icon">🖼️</div><h3>AI Image Maker</h3><p>Text to Image</p></div>
-<div class="card" onclick="showTool('voice')"><div class="icon">🎙️</div><h3>AI Voice Studio</h3><p>Text to Speech</p></div>
-<div class="card" onclick="showTool('editor')"><div class="icon">✨</div><h3>AI Video Editor</h3><p>Edit Your Videos</p></div>
-</div>
+<div class="card">
+<h2>🎬 Create AI Clips</h2>
 
-<div class="panel" id="workspace">
-<h2 id="toolTitle">✂️ AI Clip Maker</h2>
-<div id="toolContent">
-<input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/x-matroska,video/webm">
-<select id="count">
+<form id="clipForm">
+<input
+id="videoUrl"
+type="url"
+placeholder="Paste YouTube video URL..."
+required
+>
+
+<label>Number of Clips</label>
+<select id="clipCount">
 <option value="5">5 Clips</option>
 <option value="10" selected>10 Clips</option>
-<option value="20">20 Clips</option>
-<option value="50">50 Clips</option>
+<option value="15">15 Clips</option>
 </select>
-<button id="generateBtn" onclick="generate()">Generate Clips</button>
-</div>
-<div class="result" id="result"></div>
-<p class="small">Upload a video that you own or have permission to edit. Maximum upload size: 200 MB.</p>
+
+<label>Caption Language</label>
+<select id="language">
+<option value="English">English</option>
+<option value="Telugu">Telugu</option>
+<option value="Hindi">Hindi</option>
+</select>
+
+<button id="generateBtn" type="submit">
+✨ Generate AI Clips
+</button>
+</form>
+
+<p id="status">Ready to create your clips!</p>
 </div>
 
-<footer>⚡ CLIP AK AI STUDIO<br>© 2026 All Rights Reserved</footer>
+<div class="features">
+<div class="feature">🤖<br><br>AI Moments</div>
+<div class="feature">💬<br><br>Auto Captions</div>
+<div class="feature">📱<br><br>9:16 Shorts</div>
+<div class="feature">⬇️<br><br>MP4 Export</div>
+</div>
+
+<div class="card">
+<h2>🎥 Your Generated Clips</h2>
+<div id="results">
+<p>Your clips will appear here.</p>
+</div>
+</div>
+
+</div>
 
 <script>
-const API="https://clipmaster-ai-3-pv92.onrender.com";
+const form=document.getElementById("clipForm");
 
-const tools={
-clips:{
-title:"✂️ AI Clip Maker",
-html:`<input type="file" id="videoFile" accept="video/*">
-<select id="count">
-<option value="5">5 Clips</option>
-<option value="10" selected>10 Clips</option>
-<option value="20">20 Clips</option>
-<option value="50">50 Clips</option>
-</select>
-<button id="generateBtn" onclick="generate()">Generate Clips</button>`
-},
-cartoon:{title:"🎨 AI Cartoon Creator",html:`<textarea id="prompt" placeholder="Describe your cartoon story..."></textarea><button onclick="generateTool('Cartoon Creator')">Create Cartoon</button>`},
-video:{title:"🎬 AI Video Generator",html:`<textarea id="prompt" placeholder="Describe your video..."></textarea><button onclick="generateTool('Video Generator')">Generate Video</button>`},
-image:{title:"🖼️ AI Image Generator",html:`<textarea id="prompt" placeholder="Describe your image..."></textarea><button onclick="generateTool('Image Generator')">Generate Image</button>`},
-voice:{title:"🎙️ AI Voice Studio",html:`<textarea id="prompt" placeholder="Enter text for voice..."></textarea><select id="language"><option>Telugu</option><option>English</option><option>Hindi</option></select><button onclick="generateTool('Voice Studio')">Generate Voice</button>`},
-editor:{title:"✨ AI Video Editor",html:`<input type="file" id="videoFile" accept="video/*"><button onclick="generateTool('Video Editor')">Open Video Editor</button>`}
-};
+form.addEventListener("submit",async(e)=>{
+  e.preventDefault();
 
-function showTool(name){
-const tool=tools[name];
-document.getElementById("toolTitle").innerText=tool.title;
-document.getElementById("toolContent").innerHTML=tool.html;
-document.getElementById("result").innerText="";
-document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
-}
+  const url=document.getElementById("videoUrl").value;
+  const count=document.getElementById("clipCount").value;
+  const language=document.getElementById("language").value;
+  const status=document.getElementById("status");
+  const btn=document.getElementById("generateBtn");
 
-async function generate(){
-const file=document.getElementById("videoFile").files[0];
-const count=document.getElementById("count").value;
-const result=document.getElementById("result");
-const btn=document.getElementById("generateBtn");
+  btn.disabled=true;
+  status.textContent="Connecting to ClipMaster AI...";
 
-if(!file){result.innerText="Please select a video first!";return;}
-if(file.size>200*1024*1024){result.innerText="Video must be 200 MB or smaller.";return;}
+  try{
+    const response=await fetch(
+      "https://clipmaster-ai-3-pv92.onrender.com/generate",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          url:url,
+          clips:parseInt(count),
+          language:language
+        })
+      }
+    );
 
-const data=new FormData();
-data.append("video",file);
+    const data=await response.json();
 
-btn.disabled=true;
-result.innerText="Uploading video... Please wait.";
+    if(!response.ok) throw new Error(data.detail||"Generation failed");
 
-try{
-const response=await fetch(API+"/clips?count="+count,{
-method:"POST",
-body:data
+    status.textContent="Request submitted successfully!";
+    document.getElementById("results").textContent=
+      JSON.stringify(data);
+
+  }catch(error){
+    status.textContent="Error: "+error.message;
+  }finally{
+    btn.disabled=false;
+  }
 });
-
-if(!response.ok){
-const error=await response.text();
-throw new Error(error||"Server error "+response.status);
-}
-
-result.innerText="Processing complete! Preparing your ZIP...";
-const blob=await response.blob();
-const downloadUrl=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=downloadUrl;
-a.download="CLIP-AK-"+count+"-clips.zip";
-document.body.appendChild(a);
-a.click();
-a.remove();
-URL.revokeObjectURL(downloadUrl);
-result.innerText="Success! Your clips ZIP download has started.";
-
-}catch(error){
-result.innerText="Error: "+error.message+". Please try again.";
-}finally{
-btn.disabled=false;
-}
-}
-
-function generateTool(name){
-const prompt=document.getElementById("prompt");
-const result=document.getElementById("result");
-if(prompt&&!prompt.value.trim()){
-result.innerText="Please enter your description first!";
-return;
-}
-result.innerText=name+" is not connected to an AI generation service yet.";
-}
 </script>
+
 </body>
 </html>
