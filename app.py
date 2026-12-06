@@ -26,7 +26,8 @@ FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 @app.get("/")
 def home():
-    return {"name": "ClipMaster AI", "status": "online"}
+    return FileResponse("index.html")
+
 
 
 @app.get("/health")
